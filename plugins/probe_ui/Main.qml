@@ -38,8 +38,12 @@ Rectangle {
     }
 
     function callProbe(module, method) {
-        var result = logos.callModule(module, method, [])
-        appendLog(module + "." + method + " → " + result)
+        try {
+            var result = logos.callModule(module, method, [])
+            appendLog(module + "." + method + " → " + (result !== "" ? result : "(empty response)"))
+        } catch (e) {
+            appendLog(module + "." + method + " → ERROR: " + e)
+        }
     }
 
     ColumnLayout {
