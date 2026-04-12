@@ -34,6 +34,6 @@ A diagnostic Logos Basecamp module. Replace manual shell spelunking (`ps aux`, `
 - Architecture and plugin pattern — verify current recommended approach against Basecamp commits
 - Specific APIs and methods — verify against current AppImage, not prior plans
 - Build setup — verify against current SDK and nix environment
-- Blockers — check status of logos-basecamp #141 and any related issues
+- Blockers — check status of [logos-co/logos-basecamp#141](https://github.com/logos-co/logos-basecamp/issues/141) and any related issues
 
 Prior plan in `~/logos-notes/docs/plans/probe-first-appimage-compat.md` — treat as input, not ground truth. Verify every technical claim before using.

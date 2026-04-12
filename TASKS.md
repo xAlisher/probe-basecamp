@@ -8,7 +8,7 @@
 
 **Steps:**
 1. Run Platform State Check (`~/basecamp-skills/ecosystem.md` Pre-Issue Research Checklist)
-2. Check logos-basecamp #141 status — is dependency auto-loading fixed? This determines if probe can be built and tested now
+2. Check [logos-co/logos-basecamp#141](https://github.com/logos-co/logos-basecamp/issues/141) status — is dependency auto-loading fixed? This determines if probe can be built and tested now
 3. Read `~/logos-notes/docs/plans/probe-first-appimage-compat.md` — existing detailed plan. Treat as input, not ground truth
 4. Check current AppImage for recommended plugin patterns — what does the latest embedded reference module use?
 5. Verify every technical claim from the prior plan against current Basecamp commits and known issues
