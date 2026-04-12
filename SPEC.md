@@ -19,7 +19,7 @@ A diagnostic Logos Basecamp module. Replace manual shell spelunking (`ps aux`, `
 - Current AppImage version and SDK info
 - Which plugins and modules Basecamp actually sees as installed
 - IPC health — can it reach capability_module, package_manager, notes?
-- Exportable report — dump all findings to a file
+- Exportable report — copy all findings to clipboard (QML sandbox blocks file I/O; user pastes to file)
 
 ## What It Is Not
 
