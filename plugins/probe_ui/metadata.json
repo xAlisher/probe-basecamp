@@ -1,0 +1,6 @@
+{
+  "name": "probe_ui",
+  "version": "0.1.0",
+  "view": "Main.qml",
+  "icon": "icons/probe_ui.png"
+}
