@@ -3,27 +3,156 @@ import QtQuick.Layouts 1.15
 
 Rectangle {
     id: root
-    width: 400
-    height: 300
+    width: 480
+    height: 600
     color: "#1a1a1a"
 
-    ColumnLayout {
-        anchors.centerIn: parent
-        spacing: 8
+    // Hidden TextEdit for clipboard export
+    TextEdit {
+        id: clipboardHelper
+        visible: false
+    }
 
+    function timestamp() {
+        return new Date().toTimeString().slice(0, 8)
+    }
+
+    function appendLog(line) {
+        logEdit.text += "[" + timestamp() + "] " + line + "\n"
+    }
+
+    function callProbe(module, method) {
+        var result = logos.callModule(module, method, [])
+        appendLog(module + "." + method + " → " + result)
+    }
+
+    ColumnLayout {
+        anchors.fill: parent
+        anchors.margins: 16
+        spacing: 10
+
+        // Header
         Text {
             text: "probe_ui"
             color: "#ffffff"
-            font.pixelSize: 20
+            font.pixelSize: 18
             font.bold: true
-            Layout.alignment: Qt.AlignHCenter
         }
 
-        Text {
-            text: "scaffold loaded"
-            color: "#888888"
-            font.pixelSize: 13
-            Layout.alignment: Qt.AlignHCenter
+        // Buttons
+        GridLayout {
+            columns: 2
+            columnSpacing: 8
+            rowSpacing: 8
+            Layout.fillWidth: true
+
+            Repeater {
+                model: [
+                    { label: "Ping capability_module", module: "capability_module", method: "getModuleStatus" },
+                    { label: "List installed modules",  module: "package_manager",   method: "getInstalledModules" },
+                    { label: "Test notes IPC",          module: "notes",             method: "isInitialized" },
+                ]
+                delegate: Rectangle {
+                    Layout.fillWidth: true
+                    height: 36
+                    color: ma.pressed ? "#3a3a3a" : "#2a2a2a"
+                    radius: 4
+                    MouseArea {
+                        id: ma
+                        anchors.fill: parent
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.callProbe(modelData.module, modelData.method)
+                    }
+                    Text {
+                        anchors.centerIn: parent
+                        text: modelData.label
+                        color: "#dddddd"
+                        font.pixelSize: 12
+                    }
+                }
+            }
+        }
+
+        // Clear + Copy row
+        RowLayout {
+            spacing: 8
+            Layout.fillWidth: true
+
+            Rectangle {
+                Layout.fillWidth: true
+                height: 32
+                color: clearMa.pressed ? "#3a3a3a" : "#2a2a2a"
+                radius: 4
+                MouseArea {
+                    id: clearMa
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: logEdit.text = ""
+                }
+                Text {
+                    anchors.centerIn: parent
+                    text: "Clear log"
+                    color: "#aaaaaa"
+                    font.pixelSize: 12
+                }
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                height: 32
+                color: copyMa.pressed ? "#3a3a3a" : "#2a2a2a"
+                radius: 4
+                MouseArea {
+                    id: copyMa
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        clipboardHelper.text = logEdit.text
+                        clipboardHelper.selectAll()
+                        clipboardHelper.copy()
+                        appendLog("--- report copied to clipboard ---")
+                    }
+                }
+                Text {
+                    anchors.centerIn: parent
+                    text: "Copy report"
+                    color: "#aaaaaa"
+                    font.pixelSize: 12
+                }
+            }
+        }
+
+        // Log pane
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            color: "#111111"
+            radius: 4
+
+            Flickable {
+                id: flickable
+                anchors.fill: parent
+                anchors.margins: 8
+                contentWidth: logEdit.width
+                contentHeight: logEdit.height
+                clip: true
+
+                TextEdit {
+                    id: logEdit
+                    width: flickable.width
+                    readOnly: true
+                    selectByMouse: true
+                    wrapMode: TextEdit.Wrap
+                    color: "#cccccc"
+                    font.pixelSize: 11
+                    font.family: "monospace"
+                    text: ""
+
+                    onTextChanged: {
+                        flickable.contentY = Math.max(0, logEdit.height - flickable.height)
+                    }
+                }
+            }
         }
     }
 }
