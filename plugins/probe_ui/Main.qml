@@ -10,14 +10,15 @@ Rectangle {
     property string apiStatus: "checking…"
 
     Component.onCompleted: {
-        var result = logos.callModule("capability_module", "getModuleStatus", [])
         try {
-            JSON.parse(result)
-            root.apiStatus = "connected"
+            var result = logos.callModule("capability_module", "getModuleStatus", [])
+            if (!result || result === "") {
+                root.apiStatus = "not connected"
+            } else {
+                JSON.parse(result)
+                root.apiStatus = "connected"
+            }
         } catch (e) {
-            root.apiStatus = "not connected"
-        }
-        if (result === "" || result === null || result === undefined) {
             root.apiStatus = "not connected"
         }
     }
