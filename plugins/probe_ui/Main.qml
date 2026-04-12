@@ -7,6 +7,21 @@ Rectangle {
     height: 600
     color: "#1a1a1a"
 
+    property string apiStatus: "checking…"
+
+    Component.onCompleted: {
+        var result = logos.callModule("capability_module", "getModuleStatus", [])
+        try {
+            JSON.parse(result)
+            root.apiStatus = "connected"
+        } catch (e) {
+            root.apiStatus = "not connected"
+        }
+        if (result === "" || result === null || result === undefined) {
+            root.apiStatus = "not connected"
+        }
+    }
+
     // Hidden TextEdit for clipboard export
     TextEdit {
         id: clipboardHelper
@@ -31,12 +46,21 @@ Rectangle {
         anchors.margins: 16
         spacing: 10
 
-        // Header
-        Text {
-            text: "probe_ui"
-            color: "#ffffff"
-            font.pixelSize: 18
-            font.bold: true
+        // Header + API status
+        RowLayout {
+            Layout.fillWidth: true
+            Text {
+                text: "probe_ui"
+                color: "#ffffff"
+                font.pixelSize: 18
+                font.bold: true
+                Layout.fillWidth: true
+            }
+            Text {
+                text: "LogosAPI: " + root.apiStatus
+                color: root.apiStatus === "connected" ? "#55cc55" : root.apiStatus === "checking…" ? "#aaaaaa" : "#cc5555"
+                font.pixelSize: 12
+            }
         }
 
         // Buttons
