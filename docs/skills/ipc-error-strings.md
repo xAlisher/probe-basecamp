@@ -2,34 +2,41 @@
 
 Verified 2026-04-13 against AppImage 0.2.0.
 
-## Problem
+## Confirmed finding (2026-04-13)
 
-`logos.callModule()` returns different error strings depending on the failure mode.
-Confusing these leads to wrong platform conclusions.
+**`{"error":"Invalid response"}` is the universal error for ALL failed logos.callModule calls in Basecamp 0.2.0.**
 
-## Known error strings (tested)
+This includes:
+- Module not installed / not running
+- Module installed but not connected (IPC not established)
+- Module connected but method name wrong
+- Module connected but args format wrong
 
-| Error | Meaning |
-|---|---|
-| `{"error":"Invalid response"}` | Module IS reachable via IPC but method name is wrong, OR module bridge returns this for unrecognised calls |
-| `{"error":"Module not connected"}` | Documented in halt.md — module not running/spawned (expected from LogosQmlBridge) |
+**`{"error":"Module not connected"}` — documented in halt.md but NOT observed in 0.2.0 testing.** Either outdated, version-specific, or never actually emitted by LogosQmlBridge in current AppImage.
 
-**Important:** These are NOT interchangeable. Getting `{"error":"Invalid response"}` does NOT confirm the module is not running — it may mean the module is connected but the method name is wrong.
+## Calibration test (confirmed)
 
-## Calibration procedure
+```
+nonexistent_xyzzy.ping → {"error":"Invalid response"}
+notes.isInitialized    → {"error":"Invalid response"}   (notes not running)
+capability_module.requestModule → {"error":"Invalid response"}  (valid method, still errors)
+```
 
-Before drawing conclusions from IPC errors:
+All return the same string regardless of failure mode.
 
-1. Verify method names via `lm <module_plugin.so>` — shows actual exported methods
-2. Test a confirmed-not-running module to observe what "Module not connected" looks like in current AppImage version
-3. Cross-check ps output: `ps aux | grep logos_host` — if module process absent, module is definitely not connected
+## Implication
 
-## What we know is wrong (Basecamp 0.2.0)
-
-- `capability_module.getModuleStatus` → `{"error":"Invalid response"}` — not a valid method
-- `notes.isInitialized` → `{"error":"Invalid response"}` — not confirmed; may be method name or connection issue
+You cannot distinguish "module not connected" from "wrong method name" from error strings alone in Basecamp 0.2.0. Use `ps aux | grep logos_host` to confirm whether the module process is running — that is the only reliable signal for connection state.
 
 ## Rule
 
-Never claim a module is "not connected" based on `{"error":"Invalid response"}` alone.
-Only `{"error":"Module not connected"}` or absence of logos_host process confirms not-connected state.
+Never claim a specific failure mode (not connected / wrong method / wrong args) based on `{"error":"Invalid response"}` alone. Always cross-check with ps to confirm process state.
+
+## capability_module via logos.callModule
+
+`logos.callModule("capability_module", "requestModule", [...])` returns `{"error":"Invalid response"}` even though `lm` confirms `requestModule` is a valid method. Possible causes:
+- QML bridge does not route calls to capability_module via standard invokable path
+- capability_module requires module-to-module auth not available from QML context
+- Args format wrong (expects different types)
+
+Status: unresolved. capability_module is not reliably probeable via QML's logos.callModule.

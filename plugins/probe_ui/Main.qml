@@ -77,7 +77,7 @@ Rectangle {
 
             Repeater {
                 model: [
-                    { label: "requestModule (cap)",  module: "capability_module", method: "requestModule",     args: ["probe_ui", "capability_module"] },
+                    { label: "Ping capability_module", module: "capability_module", method: "requestModule",     args: ["probe_ui", "capability_module"] },
                     { label: "List installed modules", module: "package_manager",  method: "getInstalledModules", args: [] },
                     { label: "Test notes IPC",         module: "notes",            method: "isInitialized",       args: [] },
                     { label: "Probe nonexistent (#7)", module: "nonexistent_xyzzy", method: "ping",              args: [] },
