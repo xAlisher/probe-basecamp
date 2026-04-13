@@ -4,14 +4,14 @@ import QtQuick.Layouts 1.15
 Rectangle {
     id: root
     width: 480
-    height: 600
+    height: 640
     color: "#1a1a1a"
 
     property string apiStatus: "checking…"
 
     Component.onCompleted: {
         try {
-            var result = logos.callModule("capability_module", "getModuleStatus", [])
+            var result = logos.callModule("capability_module", "requestModule", ["probe_ui", "capability_module"])
             if (!result || result === "") {
                 root.apiStatus = "not connected"
             } else {
@@ -37,9 +37,9 @@ Rectangle {
         logEdit.text += "[" + timestamp() + "] " + line + "\n"
     }
 
-    function callProbe(module, method) {
+    function callProbe(module, method, args) {
         try {
-            var result = logos.callModule(module, method, [])
+            var result = logos.callModule(module, method, args || [])
             appendLog(module + "." + method + " → " + (result !== "" ? result : "(empty response)"))
         } catch (e) {
             appendLog(module + "." + method + " → ERROR: " + e)
@@ -77,9 +77,10 @@ Rectangle {
 
             Repeater {
                 model: [
-                    { label: "Ping capability_module", module: "capability_module", method: "getModuleStatus" },
-                    { label: "List installed modules",  module: "package_manager",   method: "getInstalledModules" },
-                    { label: "Test notes IPC",          module: "notes",             method: "isInitialized" },
+                    { label: "requestModule (cap)",  module: "capability_module", method: "requestModule",     args: ["probe_ui", "capability_module"] },
+                    { label: "List installed modules", module: "package_manager",  method: "getInstalledModules", args: [] },
+                    { label: "Test notes IPC",         module: "notes",            method: "isInitialized",       args: [] },
+                    { label: "Probe nonexistent (#7)", module: "nonexistent_xyzzy", method: "ping",              args: [] },
                 ]
                 delegate: Rectangle {
                     Layout.fillWidth: true
@@ -90,12 +91,12 @@ Rectangle {
                         id: ma
                         anchors.fill: parent
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: root.callProbe(modelData.module, modelData.method)
+                        onClicked: root.callProbe(modelData.module, modelData.method, modelData.args)
                     }
                     Text {
                         anchors.centerIn: parent
                         text: modelData.label
-                        color: "#dddddd"
+                        color: modelData.module === "nonexistent_xyzzy" ? "#888800" : "#dddddd"
                         font.pixelSize: 12
                     }
                 }
