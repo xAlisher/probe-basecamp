@@ -11,7 +11,7 @@ Rectangle {
 
     Component.onCompleted: {
         try {
-            var result = logos.callModule("capability_module", "requestModule", ["probe_ui", "capability_module"])
+            var result = logos.callModule("package_manager", "getInstalledModules", [])
             if (!result || result === "") {
                 root.apiStatus = "not connected"
             } else {
@@ -77,7 +77,6 @@ Rectangle {
 
             Repeater {
                 model: [
-                    { label: "Ping capability_module", module: "capability_module", method: "requestModule",     args: ["probe_ui", "capability_module"] },
                     { label: "List installed modules", module: "package_manager",  method: "getInstalledModules", args: [] },
                     { label: "Test notes IPC",         module: "notes",            method: "isInitialized",       args: [] },
                     { label: "Probe nonexistent (#7)", module: "nonexistent_xyzzy", method: "ping",              args: [] },
