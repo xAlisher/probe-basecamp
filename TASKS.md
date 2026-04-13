@@ -12,11 +12,13 @@ Completed 2026-04-13. Merged PR #5. Issues #2, #3, #4 closed.
 - LogosAPI status row, timestamped log, clipboard export
 - Verified: sidebar load ✅, IPC ✅, clipboard ✅
 
+### [x] Follow-ups: method calibration + IPC error strings (#6, #7)
+Completed 2026-04-13. Epic #1 closed.
+- #6: capability_module.requestModule is state-changing — removed from probe_ui
+- #7: {"error":"Invalid response"} confirmed universal for all failed callModule calls
+- Runtime test on pre-release-ce48695-139: all 3 buttons work, getInstalledModules returns full module list
+- New finding: callModule blocks UI thread ~20s on timeout in ce48695+
+
 ## Active
 
 _(none)_
-
-## Follow-ups
-
-- [ ] #6 — Discover correct method names for capability_module and notes via `lm`
-- [ ] #7 — Calibrate IPC error strings — confirm "Module not connected" signature

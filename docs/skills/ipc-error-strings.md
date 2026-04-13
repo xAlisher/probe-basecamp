@@ -40,3 +40,11 @@ Never claim a specific failure mode (not connected / wrong method / wrong args) 
 - Args format wrong (expects different types)
 
 Status: unresolved. capability_module is not reliably probeable via QML's logos.callModule.
+
+## New finding — callModule blocks UI thread on timeout (pre-release-ce48695-139)
+
+In AppImage `pre-release-ce48695-139` (Apr 10), `logos.callModule` to a disconnected module blocks the QML UI thread for ~20 seconds before returning `{"error":"Invalid response"}`. In older AppImages it returned instantly.
+
+**Impact on probe_ui:** Buttons appear frozen; queued clicks all fire together on unfreeze. Not a probe bug — platform behavior change.
+
+**Mitigation:** No workaround available (callModule is synchronous-only in QML bridge). Document as known behavior. Consider adding a "loading" state indicator in future.

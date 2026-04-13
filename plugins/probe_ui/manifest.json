@@ -8,5 +8,6 @@
   "dependencies": [],
   "author": "xAlisher",
   "description": "Diagnostic plugin — exposes Basecamp runtime state",
-  "icon": ""
+  "icon": "",
+  "category": "diagnostics"
 }
