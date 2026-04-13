@@ -18,14 +18,13 @@ Does not modify Basecamp state. Read-only probes only. See `CODEX.md`.
 
 ## Install
 
-Requires Logos Basecamp `pre-release-ce48695-139` or later.
+Verified on Logos Basecamp `pre-release-ce48695-139`.
 
 ```bash
 cp -r plugins/probe_ui ~/.local/share/Logos/LogosBasecamp/plugins/
-echo -n "linux-amd64" > ~/.local/share/Logos/LogosBasecamp/plugins/probe_ui/variant
 ```
 
-Launch Basecamp — `probe` appears in the sidebar.
+Launch Basecamp — `probe_ui` appears in the sidebar.
 
 ## Runtime behaviour
 
