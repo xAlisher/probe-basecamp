@@ -18,6 +18,5 @@ _(none)_
 
 ## Follow-ups
 
-- [ ] Discover correct method names for capability_module and notes via `lm` tool
-- [ ] Confirm #141 status — test a known-disconnected module to calibrate "Module not connected" error string
-- [ ] Close Epic #1 on GitHub once `/retro` is complete
+- [ ] #6 — Discover correct method names for capability_module and notes via `lm`
+- [ ] #7 — Calibrate IPC error strings — confirm "Module not connected" signature
