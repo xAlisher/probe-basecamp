@@ -77,9 +77,10 @@ Rectangle {
 
             Repeater {
                 model: [
-                    { label: "List installed modules", module: "package_manager",  method: "getInstalledModules", args: [] },
-                    { label: "Test notes IPC",         module: "notes",            method: "isInitialized",       args: [] },
-                    { label: "Probe nonexistent (#7)", module: "nonexistent_xyzzy", method: "ping",              args: [] },
+                    { label: "List installed modules",  module: "package_manager",    method: "getInstalledModules",   args: [] },
+                    { label: "List UI plugins",        module: "package_manager",    method: "getInstalledUiPlugins", args: [] },
+                    { label: "Test notes IPC",         module: "notes",              method: "isInitialized",         args: [] },
+                    { label: "Probe nonexistent (#7)", module: "nonexistent_xyzzy",  method: "ping",                  args: [] },
                 ]
                 delegate: Rectangle {
                     Layout.fillWidth: true
