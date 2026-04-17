@@ -39,8 +39,21 @@ Rectangle {
 
     function callProbe(module, method, args) {
         try {
-            var result = logos.callModule(module, method, args || [])
-            appendLog(module + "." + method + " → " + (result !== "" ? result : "(empty response)"))
+            var raw = logos.callModule(module, method, args || [])
+            if (raw === "") {
+                appendLog(module + "." + method + " → (empty response)")
+                return
+            }
+            try {
+                var parsed = JSON.parse(raw)
+                if (parsed && parsed.error !== undefined) {
+                    appendLog(module + "." + method + " → ERROR: " + parsed.error)
+                } else {
+                    appendLog(module + "." + method + " → " + raw)
+                }
+            } catch (parseErr) {
+                appendLog(module + "." + method + " → " + raw)
+            }
         } catch (e) {
             appendLog(module + "." + method + " → ERROR: " + e)
         }
