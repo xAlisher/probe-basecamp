@@ -1,5 +1,8 @@
 # probe-basecamp
 
+> This is a personal, experimental hobby project. It is not an official Logos product. Not audited.
+
+
 Diagnostic ui_qml plugin for [Logos Basecamp](https://github.com/logos-co/logos-basecamp). Replaces shell spelunking with a sidebar panel that shows what Basecamp actually sees at runtime.
 
 **Not a production module.** A developer tool for debugging platform state during module development.
