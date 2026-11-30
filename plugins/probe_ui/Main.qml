@@ -39,8 +39,21 @@ Rectangle {
 
     function callProbe(module, method, args) {
         try {
-            var result = logos.callModule(module, method, args || [])
-            appendLog(module + "." + method + " → " + (result !== "" ? result : "(empty response)"))
+            var raw = logos.callModule(module, method, args || [])
+            if (raw === "") {
+                appendLog(module + "." + method + " → (empty response)")
+                return
+            }
+            try {
+                var parsed = JSON.parse(raw)
+                if (parsed && parsed.error !== undefined) {
+                    appendLog(module + "." + method + " → ERROR: " + parsed.error)
+                } else {
+                    appendLog(module + "." + method + " → " + raw)
+                }
+            } catch (parseErr) {
+                appendLog(module + "." + method + " → " + raw)
+            }
         } catch (e) {
             appendLog(module + "." + method + " → ERROR: " + e)
         }
@@ -77,9 +90,11 @@ Rectangle {
 
             Repeater {
                 model: [
-                    { label: "List installed modules", module: "package_manager",  method: "getInstalledModules", args: [] },
-                    { label: "Test notes IPC",         module: "notes",            method: "isInitialized",       args: [] },
-                    { label: "Probe nonexistent (#7)", module: "nonexistent_xyzzy", method: "ping",              args: [] },
+                    { label: "List installed modules",   module: "package_manager",   method: "getInstalledModules",   args: [] },
+                    { label: "List UI plugins",         module: "package_manager",   method: "getInstalledUiPlugins", args: [] },
+                    { label: "Probe capability_module", module: "capability_module", method: "getModuleStatus",       args: [] },
+                    { label: "Test notes IPC",          module: "notes",             method: "isInitialized",         args: [] },
+                    { label: "Probe nonexistent (#7)",  module: "nonexistent_xyzzy", method: "ping",                  args: [] },
                 ]
                 delegate: Rectangle {
                     Layout.fillWidth: true
